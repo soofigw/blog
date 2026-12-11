@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block titulo %}Sofia's Blog{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/base.css' %}">
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{% static 'img/favicon.svg' %}">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a class="logo" href="{% url 'inicio' %}">
+                Sofia's Blog.
+            </a>
+
+            <div class="menu">
+                <a href="{% url 'inicio' %}">Inicio</a>
+                <a href="{% url 'admin:index' %}">
+                    Administración
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 Sofia Gutierrez · Personal Blog</p>
+        <span>Desarrollado con Django</span>
+    </footer>
+
+</body>
+</html>

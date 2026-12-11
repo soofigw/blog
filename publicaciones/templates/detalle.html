@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    {{ publicacion.titulo }} | Sofia's Blog
+{% endblock %}
+
+{% block contenido %}
+
+<a class="volver" href="{% url 'inicio' %}">
+    ← Volver al inicio
+</a>
+
+<article class="detalle">
+
+    <span class="etiqueta">
+        TECHNOLOGY JOURNAL
+    </span>
+
+    <h1>{{ publicacion.titulo }}</h1>
+
+    <div class="meta">
+        Por {{ publicacion.autor.username }}
+        ·
+        {{ publicacion.fecha|date:"d F Y, H:i" }}
+    </div>
+
+    <hr>
+
+    <div class="contenido">
+        {{ publicacion.contenido|linebreaks }}
+    </div>
+
+</article>
+
+{% endblock %}

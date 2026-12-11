@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio | Sofia's Blog{% endblock %}
+
+{% block contenido %}
+
+<section class="hero">
+
+    <span class="etiqueta">
+        TECHNOLOGY · DEVELOPMENT · DATA
+    </span>
+
+    <h1>Ideas, código y aprendizaje.</h1>
+
+    <p>
+        Un espacio para compartir mis experiencias
+        y aprendizajes en tecnología.
+    </p>
+
+</section>
+
+<section class="publicaciones">
+
+    <div class="seccion-titulo">
+        <h2>Últimas publicaciones</h2>
+
+        <span class="contador">
+            {{ publicaciones|length }}
+            publicaciones
+        </span>
+    </div>
+
+    {% for publicacion in publicaciones %}
+
+        <article class="tarjeta">
+
+            <span class="etiqueta">
+                TECHNOLOGY JOURNAL
+            </span>
+
+            <h2>
+                <a href="{{ publicacion.get_absolute_url }}">
+                    {{ publicacion.titulo }}
+                </a>
+            </h2>
+
+            <div class="meta">
+                {{ publicacion.autor.username }}
+                ·
+                {{ publicacion.fecha|date:"d F Y" }}
+            </div>
+
+            <p>
+                {{ publicacion.contenido|truncatewords:30 }}
+            </p>
+
+            <a class="leer-mas"
+               href="{{ publicacion.get_absolute_url }}">
+                Leer publicación →
+            </a>
+
+        </article>
+
+    {% empty %}
+
+        <article class="tarjeta">
+            <h2>No hay publicaciones disponibles</h2>
+            <p>Próximamente encontrarás contenido nuevo.</p>
+        </article>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

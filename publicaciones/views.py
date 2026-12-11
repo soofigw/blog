@@ -28,7 +28,7 @@ class CrearPublicacionView(LoginRequiredMixin, CreateView):
     model = Publicacion
     template_name = "crear.html"
     fields = ["titulo", "contenido"]
-    login_url = reverse_lazy("admin:login")
+    login_url = reverse_lazy("login")
 
     def form_valid(self, form):
         form.instance.autor = self.request.user
@@ -39,7 +39,7 @@ class EditarPublicacionView(LoginRequiredMixin, UpdateView):
     model = Publicacion
     template_name = "editar.html"
     fields = ["titulo", "contenido"]
-    login_url = reverse_lazy("admin:login")
+    login_url = reverse_lazy("login")
 
     def get_queryset(self):
         return super().get_queryset().filter(
@@ -52,7 +52,7 @@ class EliminarPublicacionView(LoginRequiredMixin, DeleteView):
     template_name = "eliminar.html"
     context_object_name = "publicacion"
     success_url = reverse_lazy("inicio")
-    login_url = reverse_lazy("admin:login")
+    login_url = reverse_lazy("login")
     http_method_names = ["get", "post", "head", "options"]
 
     def get_queryset(self):

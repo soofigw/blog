@@ -352,3 +352,92 @@ footer span {
     color: #64748b;
     line-height: 1.7;
 }
+
+/* Cuentas de usuario - Practica 7 */
+
+.autenticacion {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.autenticacion h1 {
+    margin-bottom: 15px;
+}
+
+.autenticacion .boton {
+    width: 100%;
+    text-align: center;
+}
+
+.autenticacion .ayuda ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.enlace-cuenta {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 25px;
+}
+
+.enlace-cuenta a {
+    color: #547a9a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.usuario-nav {
+    color: #b8d0e4;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.logout-form {
+    margin: 0;
+    padding: 0;
+}
+
+.logout-button {
+    background: transparent;
+    border: 1px solid #91b5d4;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 9px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #ffffff;
+    color: #20394f;
+}
+
+.bienvenida {
+    background: #e8f0f7;
+    border: 1px solid #d5e2ee;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.bienvenida h3 {
+    margin: 0 0 12px;
+    font-size: 21px;
+}
+
+.bienvenida p {
+    color: #475569;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.bienvenida .acciones {
+    margin-top: 18px;
+}

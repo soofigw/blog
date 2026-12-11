@@ -30,6 +30,26 @@
         {{ publicacion.contenido|linebreaks }}
     </div>
 
+    {% if user.is_authenticated and user == publicacion.autor %}
+
+    <hr>
+
+    <div class="acciones">
+
+        <a class="boton"
+           href="{% url 'editar' publicacion.pk %}">
+            Editar publicación
+        </a>
+
+        <a class="boton-peligro"
+           href="{% url 'eliminar' publicacion.pk %}">
+            Eliminar publicación
+        </a>
+
+    </div>
+
+{% endif %}
+
 </article>
 
 {% endblock %}

@@ -19,6 +19,47 @@
 
 </section>
 
+<section class="bienvenida">
+
+    {% if user.is_authenticated %}
+
+        <h3>¡Hola, {{ user.username }}!</h3>
+
+        <p>
+            Bienvenido a Sofia's Blog. Ya puedes crear
+            publicaciones y administrar tu propio contenido.
+        </p>
+
+        <a class="boton" href="{% url 'crear' %}">
+            + Nueva publicación
+        </a>
+
+    {% else %}
+
+        <h3>¡Bienvenido a nuestra comunidad!</h3>
+
+        <p>
+            Regístrate o inicia sesión para compartir
+            tus ideas y crear tus propias publicaciones.
+        </p>
+
+        <div class="acciones">
+
+            <a class="boton" href="{% url 'registro' %}">
+                Registrarse
+            </a>
+
+            <a class="boton-secundario"
+               href="{% url 'login' %}">
+                Iniciar sesión
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
 <section class="publicaciones">
 
     <div class="seccion-titulo">
@@ -61,7 +102,7 @@
         Leer publicación →
     </a>
 
-    {% if user == publicacion.autor %}
+    {% if user.is_authenticated and user == publicacion.autor %}
 
         <a class="boton-secundario"
            href="{% url 'editar' publicacion.pk %}">

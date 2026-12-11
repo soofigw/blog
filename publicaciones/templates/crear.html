@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Nueva publicación | Sofia's Blog
+{% endblock %}
+
+{% block contenido %}
+
+<a class="volver" href="{% url 'inicio' %}">
+    ← Volver al inicio
+</a>
+
+<section class="detalle">
+
+    <span class="etiqueta">
+        GESTIÓN DE PUBLICACIONES
+    </span>
+
+    <h1>Nueva publicación</h1>
+
+    <p class="subtitulo">
+        Comparte una nueva idea o experiencia.
+    </p>
+
+    {% url 'inicio' as cancelar_url %}
+    {% include "formulario.html" %}
+
+</section>
+
+{% endblock %}

@@ -221,3 +221,134 @@ footer span {
         padding: 20px;
     }
 }
+/* Formularios - Practica 6 */
+
+.formulario {
+    margin-top: 28px;
+}
+
+.campo {
+    margin-bottom: 24px;
+}
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #20394f;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.campo textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: 2px solid #91b5d4;
+    border-color: #547a9a;
+}
+
+.ayuda {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.autor-fijo {
+    padding: 13px 15px;
+    background: #f4f7fa;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.error,
+.errorlist {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.boton,
+.boton-secundario,
+.boton-peligro {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton {
+    background: #20394f;
+    color: white;
+    border: 1px solid #20394f;
+}
+
+.boton-secundario {
+    background: white;
+    color: #20394f;
+    border: 1px solid #cbd5e1;
+}
+
+.boton-peligro {
+    background: #b91c1c;
+    color: white;
+    border: 1px solid #b91c1c;
+}
+
+.enlace-peligro {
+    font-size: 14px;
+    color: #b91c1c;
+    text-decoration: none;
+}
+
+.boton:hover,
+.boton-secundario:hover,
+.boton-peligro:hover {
+    opacity: 0.85;
+}
+
+.advertencia {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 25px;
+    color: #991b1b;
+}
+
+.subtitulo {
+    color: #64748b;
+    line-height: 1.7;
+}

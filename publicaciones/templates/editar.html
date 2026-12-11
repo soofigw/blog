@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Editar publicación | Sofia's Blog
+{% endblock %}
+
+{% block contenido %}
+
+<a class="volver" href="{% url 'inicio' %}">
+    ← Volver al inicio
+</a>
+
+<section class="detalle">
+
+    <span class="etiqueta">
+        GESTIÓN DE PUBLICACIONES
+    </span>
+
+    <h1>Editar publicación</h1>
+
+    <p class="subtitulo">
+        Actualiza el contenido de tu publicación.
+    </p>
+
+    {% url 'detalle' object.pk as cancelar_url %}
+    {% include "formulario.html" %}
+
+</section>
+
+{% endblock %}

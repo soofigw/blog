@@ -1,0 +1,60 @@
+<form method="post" novalidate class="formulario">
+
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div class="campo">
+        <label for="{{ form.titulo.id_for_label }}">
+            Título
+        </label>
+
+        {{ form.titulo }}
+
+        <small class="ayuda">
+            {{ form.titulo.help_text }}
+        </small>
+
+        {% for error in form.titulo.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="campo">
+        <label>Autor</label>
+
+        <div class="autor-fijo">
+            {{ request.user.username }}
+        </div>
+
+        <small class="ayuda">
+            La publicación se asociará a tu cuenta.
+        </small>
+    </div>
+
+    <div class="campo">
+        <label for="{{ form.contenido.id_for_label }}">
+            Contenido
+        </label>
+
+        {{ form.contenido }}
+
+        {% for error in form.contenido.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="acciones">
+
+        <button type="submit" class="boton">
+            Guardar publicación
+        </button>
+
+        <a class="boton-secundario"
+           href="{{ cancelar_url }}">
+            Cancelar
+        </a>
+
+    </div>
+
+</form>

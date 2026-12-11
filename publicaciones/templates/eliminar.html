@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Eliminar publicación | Sofia's Blog
+{% endblock %}
+
+{% block contenido %}
+
+<a class="volver" href="{% url 'inicio' %}">
+    ← Volver al inicio
+</a>
+
+<section class="detalle">
+
+    <span class="etiqueta">
+        GESTIÓN DE PUBLICACIONES
+    </span>
+
+    <h1>Eliminar publicación</h1>
+
+    <p>
+        ¿Estás segura de eliminar esta publicación?
+    </p>
+
+    <div class="advertencia">
+
+        <strong>{{ publicacion.titulo }}</strong>
+
+        <p>Esta acción no se puede deshacer.</p>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="acciones">
+
+            <button type="submit" class="boton-peligro">
+                Confirmar eliminación
+            </button>
+
+            <a class="boton-secundario"
+               href="{{ publicacion.get_absolute_url }}">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

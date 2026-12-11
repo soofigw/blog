@@ -54,10 +54,28 @@
                 {{ publicacion.contenido|truncatewords:30 }}
             </p>
 
-            <a class="leer-mas"
-               href="{{ publicacion.get_absolute_url }}">
-                Leer publicación →
-            </a>
+            <div class="acciones">
+
+    <a class="leer-mas"
+       href="{{ publicacion.get_absolute_url }}">
+        Leer publicación →
+    </a>
+
+    {% if user == publicacion.autor %}
+
+        <a class="boton-secundario"
+           href="{% url 'editar' publicacion.pk %}">
+            Editar
+        </a>
+
+        <a class="enlace-peligro"
+           href="{% url 'eliminar' publicacion.pk %}">
+            Eliminar
+        </a>
+
+    {% endif %}
+
+</div>
 
         </article>
 

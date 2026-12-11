@@ -27,11 +27,18 @@
             </a>
 
             <div class="menu">
-                <a href="{% url 'inicio' %}">Inicio</a>
-                <a href="{% url 'admin:index' %}">
-                    Administración
-                </a>
-            </div>
+
+    <a href="{% url 'inicio' %}">Inicio</a>
+
+    <a href="{% url 'crear' %}">
+        Nueva publicación
+    </a>
+
+    <a href="{% url 'admin:index' %}">
+        Administración
+    </a>
+
+</div>
         </nav>
     </header>
 
